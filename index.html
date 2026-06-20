@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>framyx_b — Photography Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+:root{--accent:#741A2F;--accent-h:#5a1326;--r:6px;--tr:0.18s ease;}
+[data-theme="light"]{--bg:#FFF8F5;--bg2:#FDEEE6;--surf:#F9DDD0;--brd:#E8C4B2;--txt:#2A0A10;--txt2:#8B4D5A;--card:#FFFFFF;--over:rgba(255,248,245,0.96);}
+[data-theme="dark"]{--bg:#1A0810;--bg2:#240E16;--surf:#30131C;--brd:#4A1E28;--txt:#F5E6E8;--txt2:#B08088;--card:#200C14;--over:rgba(26,8,16,0.96);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);transition:background .2s,color .2s;min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+img{display:block;}
+button{cursor:pointer;font-family:'Inter',sans-serif;}
+.dp{font-family:'Playfair Display',serif;}
+/* ── Nav ── */
+#nav{position:sticky;top:0;z-index:100;background:var(--over);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;gap:1rem;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;cursor:pointer;white-space:nowrap;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none;}
+.nav-links li{font-size:.875rem;font-weight:500;color:var(--txt2);cursor:pointer;transition:color var(--tr);}
+.nav-links li:hover{color:var(--txt);}
+.nav-right{display:flex;align-items:center;gap:.75rem;}
+/* Theme toggle */
+.theme-tog{display:flex;background:var(--surf);border:1px solid var(--brd);border-radius:20px;padding:3px;gap:2px;}
+.tbtn{padding:3px 9px;border:none;border-radius:14px;background:transparent;color:var(--txt2);font-size:.72rem;font-weight:500;cursor:pointer;transition:all var(--tr);letter-spacing:.02em;}
+.tbtn.on{background:var(--accent);color:#fff;}
+/* Buttons */
+.btn{padding:7px 16px;border-radius:var(--r);font-size:.875rem;font-weight:500;border:none;transition:all var(--tr);line-height:1.4;}
+.btn-p{background:var(--accent);color:#fff;}
+.btn-p:hover{background:var(--accent-h);}
+.btn-o{background:transparent;border:1px solid var(--brd);color:var(--txt);}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:5px 12px;font-size:.8125rem;}
+.btn-full{width:100%;}
+/* ── Views ── */
+.view{display:none;}
+.view.on{display:block;}
+/* ── Hero ── */
+.hero{position:relative;height:520px;overflow:hidden;display:flex;align-items:flex-end;}
+.hero-bg{position:absolute;inset:0;background:#080808;}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;transition:opacity 1s;}
+.hero-slash{position:absolute;top:0;right:0;width:38%;height:100%;background:var(--accent);clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);opacity:.07;pointer-events:none;}
+.hero-con{position:relative;z-index:2;padding:2.5rem 2rem;max-width:680px;}
+.hero-eye{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.hero-h{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.2rem);font-weight:900;line-height:1.1;color:#fff;margin-bottom:.9rem;}
+.hero-h em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:.9375rem;color:rgba(255,255,255,.58);line-height:1.65;margin-bottom:1.5rem;max-width:460px;}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.hero-stats{display:flex;gap:2.25rem;}
+.hstat-v{font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;color:#fff;line-height:1;}
+.hstat-l{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:3px;}
+/* ── Main ── */
+.main{padding:0 2rem;max-width:1400px;margin:0 auto;}
+.sec{padding:2.25rem 0;}
+.sec-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.25rem;}
+.sec-t{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;}
+.sec-t span{color:var(--accent);}
+.sec-a{font-size:.8125rem;color:var(--accent);cursor:pointer;font-weight:500;}
+/* ── Pills ── */
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;padding:1.25rem 0;}
+.pill{padding:5px 14px;border-radius:18px;font-size:.8rem;font-weight:500;cursor:pointer;border:1px solid var(--brd);background:transparent;color:var(--txt2);transition:all var(--tr);}
+.pill:hover{border-color:var(--accent);color:var(--accent);}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+/* ── Photo Grid ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.125rem;}
+.pcard{background:var(--card);border:1px solid var(--brd);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 10px 36px rgba(220,20,60,.13);border-color:var(--accent);}
+.pthumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surf);}
+.pbody{padding:.8rem 1rem;}
+.ptitle{font-size:.9375rem;font-weight:600;margin-bottom:.2rem;}
+.pmeta{font-size:.775rem;color:var(--txt2);margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem;}
+.pmeta-dot{width:3px;height:3px;border-radius:50%;background:var(--brd);}
+.pfoot{display:flex;align-items:center;justify-content:space-between;}
+.pprice{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--accent);}
+.sold-cnt{font-size:.7rem;color:var(--txt2);}
+.ptag{position:absolute;} /* unused, reserved */
+/* ── Photographer Cards ── */
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.125rem;}
+.phcard{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:1.375rem 1rem;text-align:center;cursor:pointer;transition:all var(--tr);}
+.phcard:hover{border-color:var(--accent);transform:translateY(-3px);}
+.phav{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2.5px solid var(--accent);margin:0 auto .7rem;background:var(--surf);}
+.phname{font-weight:600;font-size:.9375rem;margin-bottom:.2rem;}
+.phspec{font-size:.775rem;color:var(--accent);font-weight:500;margin-bottom:.5rem;}
+.phstats{display:flex;justify-content:center;gap:1.5rem;font-size:.72rem;color:var(--txt2);}
+.phstats strong{color:var(--txt);font-weight:600;}
+/* ── Photographer Profile Page ── */
+#ph-view{background:var(--bg);}
+.ph-hero{background:var(--bg2);border-bottom:1px solid var(--brd);padding:2.5rem 2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;}
+.ph-hero-av{width:110px;height:110px;border-radius:50%;border:3px solid var(--accent);object-fit:cover;flex-shrink:0;background:var(--surf);}
+.ph-hero-name{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;margin-bottom:.4rem;}
+.ph-hero-spec{font-size:.875rem;font-weight:500;color:var(--accent);margin-bottom:.5rem;}
+.ph-hero-bio{color:var(--txt2);font-size:.9rem;max-width:560px;line-height:1.65;margin-bottom:.9rem;}
+.ph-hero-stats{display:flex;gap:1.75rem;flex-wrap:wrap;}
+.phsv{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--accent);}
+.phsl{font-size:.72rem;color:var(--txt2);margin-top:2px;}
+.ph-back{display:flex;align-items:center;gap:.4rem;font-size:.875rem;color:var(--txt2);cursor:pointer;padding:1rem 2rem;border-bottom:1px solid var(--brd);background:var(--bg2);}
+.ph-back:hover{color:var(--accent);}
+/* ── Admin ── */
+#admin-view{background:var(--bg);min-height:100vh;}
+.adm-bar{background:var(--accent);padding:1.125rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.adm-bar h1{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;}
+.adm-body{padding:1.75rem 2rem;max-width:1200px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.875rem;margin-bottom:1.75rem;}
+.scard{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:1.125rem;}
+.scard-l{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--txt2);margin-bottom:.4rem;}
+.scard-v{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:var(--accent);}
+.scard-s{font-size:.72rem;color:var(--txt2);margin-top:3px;}
+.adm-sec{background:var(--card);border:1px solid var(--brd);border-radius:8px;overflow:hidden;margin-bottom:1.25rem;}
+.adm-sec-h{padding:.875rem 1.125rem;border-bottom:1px solid var(--brd);font-weight:600;font-size:.9375rem;display:flex;justify-content:space-between;align-items:center;}
+.adm-sec-h span{font-size:.775rem;color:var(--txt2);font-weight:400;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.8125rem;}
+th{padding:.65rem 1.125rem;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--txt2);border-bottom:1px solid var(--brd);background:var(--bg2);white-space:nowrap;}
+td{padding:.65rem 1.125rem;border-bottom:1px solid var(--brd);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surf);}
+.bdg{display:inline-block;padding:2px 7px;border-radius:10px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+.bdg-g{background:rgba(34,197,94,.13);color:#22c55e;}
+.bdg-r{background:rgba(220,20,60,.13);color:var(--accent);}
+.bdg-b{background:var(--surf);color:var(--txt2);}
+/* ── Modals ── */
+.mover{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;}
+.mover.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:1.875rem;width:90%;max-width:460px;position:relative;}
+.modal.wide{max-width:540px;}
+.modal-x{position:absolute;top:.875rem;right:.875rem;background:none;border:none;color:var(--txt2);font-size:1.1rem;line-height:1;padding:4px 6px;border-radius:4px;transition:color var(--tr);}
+.modal-x:hover{color:var(--txt);}
+.mttl{font-family:'Playfair Display',serif;font-size:1.375rem;font-weight:700;margin-bottom:.3rem;}
+.msub{color:var(--txt2);font-size:.875rem;margin-bottom:1.375rem;line-height:1.5;}
+/* Form */
+.fgrp{margin-bottom:.975rem;}
+.flbl{display:block;font-size:.8rem;font-weight:500;margin-bottom:.35rem;}
+.finp{width:100%;padding:9px 11px;border-radius:var(--r);border:1px solid var(--brd);background:var(--bg2);color:var(--txt);font-size:.9375rem;font-family:'Inter',sans-serif;transition:border-color var(--tr);}
+.finp:focus{outline:none;border-color:var(--accent);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.fdiv{text-align:center;color:var(--txt2);font-size:.8rem;margin:.875rem 0;position:relative;}
+.fdiv::before,.fdiv::after{content:'';position:absolute;top:50%;width:43%;height:1px;background:var(--brd);}
+.fdiv::before{left:0;}.fdiv::after{right:0;}
+.ferr{font-size:.8rem;color:var(--accent);margin-top:.3rem;display:none;}
+/* Purchase modal */
+.pprev{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:1.125rem;background:var(--surf);}
+.pline{display:flex;justify-content:space-between;font-size:.875rem;padding:.35rem 0;border-bottom:1px solid var(--brd);color:var(--txt2);}
+.pline:last-child{border-bottom:none;}
+.pline.tot{font-weight:600;font-size:.9375rem;color:var(--txt);}
+.pline .v{color:var(--txt);}
+.pline.tot .v{color:var(--accent);font-size:1rem;}
+.split-note{font-size:.75rem;color:var(--txt2);text-align:center;margin:1rem 0 .75rem;padding:.6rem;background:var(--surf);border-radius:4px;}
+/* Photo detail modal */
+.pdmain{display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.125rem;}
+.pdimg{flex:1;min-width:200px;border-radius:6px;object-fit:cover;max-height:260px;background:var(--surf);}
+.pdinfo{flex:1;min-width:180px;}
+.pdinfo h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:.4rem;}
+.pdinfo p{font-size:.8375rem;color:var(--txt2);line-height:1.6;margin-bottom:.75rem;}
+.pdtag{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:3px;border:1px solid var(--brd);color:var(--txt2);margin-bottom:.5rem;}
+/* ── Toast ── */
+#toasts{position:fixed;bottom:1.375rem;right:1.375rem;z-index:999;display:flex;flex-direction:column;gap:.5rem;pointer-events:none;}
+.toast{background:var(--card);border:1px solid var(--brd);border-left:3px solid var(--accent);border-radius:6px;padding:.65rem .95rem;font-size:.85rem;max-width:280px;pointer-events:auto;animation:tslide .28s ease;}
+@keyframes tslide{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.bye{animation:tfade .28s ease forwards;}
+@keyframes tfade{to{opacity:0;transform:translateX(20px)}}
+/* ── Footer ── */
+footer{background:var(--bg2);border-top:1px solid var(--brd);padding:2.25rem 2rem;margin-top:3rem;}
+.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;max-width:1000px;margin:0 auto 1.5rem;}
+.fbrand{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;margin-bottom:.6rem;}
+.fbrand span{color:var(--accent);}
+.fdesc{font-size:.8rem;color:var(--txt2);line-height:1.6;}
+.flinks h4{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem;color:var(--txt);}
+.flinks ul{list-style:none;}
+.flinks li{margin-bottom:.35rem;}
+.flinks a{font-size:.8rem;color:var(--txt2);cursor:pointer;transition:color var(--tr);}
+.flinks a:hover{color:var(--accent);}
+.fbot{border-top:1px solid var(--brd);padding-top:1rem;display:flex;justify-content:space-between;align-items:center;font-size:.775rem;color:var(--txt2);max-width:1000px;margin:0 auto;}
+.adm-trigger{background:none;border:none;color:var(--brd);font-size:.72rem;cursor:pointer;transition:color var(--tr);}
+.adm-trigger:hover{color:var(--txt2);}
+/* ── Responsive ── */
+@media(max-width:640px){
+  #nav{padding:0 1rem;}
+  .nav-links{display:none;}
+  .main{padding:0 1rem;}
+  .hero-con{padding:2rem 1rem;}
+  .hero-slash{display:none;}
+  .hero-stats{gap:1.5rem;}
+  .footer-inner{grid-template-columns:1fr;}
+  .ph-hero{flex-direction:column;text-align:center;}
+  .frow{grid-template-columns:1fr;}
+  .adm-body{padding:1rem;}
+}
+/* ── Account dropdown ── */
+.acc-menu{position:relative;}
+.acc-drop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--brd);border-radius:8px;min-width:180px;overflow:hidden;display:none;z-index:300;box-shadow:0 8px 32px rgba(0,0,0,.15);}
+.acc-drop.open{display:block;}
+.acc-drop-item{padding:.65rem 1rem;font-size:.8375rem;cursor:pointer;transition:background var(--tr);}
+.acc-drop-item:hover{background:var(--surf);}
+.acc-drop-item.danger{color:var(--accent);}
+.acc-sep{height:1px;background:var(--brd);}
+/* ── Loading skeleton ── */
+.skel{background:linear-gradient(90deg,var(--surf) 25%,var(--brd) 50%,var(--surf) 75%);background-size:200% 100%;animation:skel 1.5s infinite;border-radius:4px;}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+/* ── Empty state ── */
+.empty{padding:3rem 1rem;text-align:center;color:var(--txt2);}
+.empty-icon{font-size:3rem;margin-bottom:.75rem;opacity:.4;}
+.empty h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.35rem;color:var(--txt);}
+/* ── Razorpay note ── */
+.rpay-note{background:var(--surf);border-radius:6px;padding:.7rem .9rem;font-size:.775rem;color:var(--txt2);margin-bottom:1rem;border-left:3px solid var(--accent);}
+/* account page */
+.acc-page{padding:2.5rem 2rem;max-width:900px;margin:0 auto;}
+.acc-page-t{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:1.5rem;}
+.my-purchases{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;}
+.mp-card{background:var(--card);border:1px solid var(--brd);border-radius:8px;overflow:hidden;}
+.mp-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surf);}
+.mp-body{padding:.75rem;}
+.mp-t{font-weight:600;font-size:.875rem;}
+.mp-m{font-size:.775rem;color:var(--txt2);margin-top:.2rem;}
+.mp-m span{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="nav">
+  <a class="nav-logo dp" onclick="goHome()">framyx_<span>b</span></a>
+  <ul class="nav-links">
+    <li onclick="goHome()">Gallery</li>
+    <li onclick="scrollToPhotographers()">Photographers</li>
+    <li onclick="filterCat('Landscape')">Landscape</li>
+    <li onclick="filterCat('Portrait')">Portrait</li>
+    <li onclick="filterCat('Street')">Street</li>
+    <li onclick="filterCat('Nature')">Nature</li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-tog">
+      <button class="tbtn" onclick="setTheme('light')" id="t-light">Light</button>
+      <button class="tbtn" onclick="setTheme('dark')" id="t-dark">Dark</button>
+    </div>
+    <div id="auth-zone"></div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME VIEW ═══════════════ -->
+<div id="home-view" class="view on">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <img class="hero-img" src="https://picsum.photos/seed/framyx_b_hero/1600/600" alt="Hero">
+    <div class="hero-slash"></div>
+    <div class="hero-con">
+      <p class="hero-eye">Photography Marketplace</p>
+      <h1 class="hero-h dp">Where <em>Light</em><br>Finds Its Value</h1>
+      <p class="hero-sub">License world-class photography directly from independent artists. Creators keep 80% — because great work deserves fair pay.</p>
+      <div class="hero-btns">
+        <button class="btn btn-p" onclick="scrollToGallery()">Explore Gallery</button>
+        <button class="btn btn-o" style="color:#fff;border-color:rgba(255,255,255,.35)" onclick="scrollToPhotographers()">Meet Photographers</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-v" id="hs-photos">0</div><div class="hstat-l">Photos Available</div></div>
+        <div><div class="hstat-v" id="hs-sold">0</div><div class="hstat-l">Licenses Sold</div></div>
+        <div><div class="hstat-v" id="hs-ph">0</div><div class="hstat-l">Photographers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <div class="main">
+    <!-- Categories -->
+    <div class="pills" id="cat-pills"></div>
+
+    <!-- Upload CTA Section -->
+    <section class="sec" id="upload-cta-sec" style="padding-bottom:0">
+      <div style="background:var(--surf);border:1.5px dashed var(--accent);border-radius:12px;padding:2rem;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;right:0;width:180px;height:100%;background:linear-gradient(135deg,transparent 60%,rgba(116,26,47,.07));pointer-events:none;"></div>
+        <div style="font-size:2.2rem;margin-bottom:.6rem">📷</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--txt);margin-bottom:.4rem">Sell Your Photography</h3>
+        <p style="font-size:.875rem;color:var(--txt2);max-width:420px;margin:0 auto .9rem;line-height:1.6">Upload your photos to an existing album or create your own photographer album. You keep <strong style="color:var(--accent)">80%</strong> of every license sold.</p>
+        <button class="btn btn-p" onclick="currentUser ? openUploadModal() : openAuth(null)" style="font-size:.9rem;padding:9px 24px">
+          + Upload a Photo
+        </button>
+        <p id="upload-cta-hint" style="font-size:.75rem;color:var(--txt2);margin-top:.6rem;display:none">Sign in first to upload your work.</p>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="sec" id="gallery-sec">
+      <div class="sec-hd">
+        <h2 class="sec-t dp">Browse <span>Collection</span></h2>
+        <span class="sec-a" id="gal-count"></span>
+      </div>
+      <div class="pgrid" id="photo-grid"></div>
+    </section>
+
+    <!-- Photographers Section -->
+    <section class="sec" id="photographers-sec">
+      <div class="sec-hd">
+        <h2 class="sec-t dp">Our <span>Photographers</span></h2>
+        <span class="sec-a" onclick="scrollToPhotographers()">View all</span>
+      </div>
+      <div class="phgrid" id="ph-grid"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ═══════════════ PHOTOGRAPHER VIEW ═══════════════ -->
+<div id="ph-view" class="view">
+  <div class="ph-back" onclick="goHome()">← Back to Gallery</div>
+  <div class="ph-hero" id="ph-hero-content"></div>
+  <div class="main">
+    <section class="sec">
+      <div class="sec-hd">
+        <h2 class="sec-t dp" id="ph-photos-title">Photos</h2>
+        <span class="sec-a" id="ph-photos-count"></span>
+      </div>
+      <div class="pgrid" id="ph-photo-grid"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ═══════════════ ACCOUNT VIEW ═══════════════ -->
+<div id="acc-view" class="view">
+  <div class="acc-page">
+    <h2 class="acc-page-t dp">My Account</h2>
+    <div id="acc-user-info" style="margin-bottom:1.5rem"></div>
+    <h3 style="font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--txt2);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem">My Licensed Photos</h3>
+    <div id="acc-purchases" class="my-purchases"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN VIEW ═══════════════ -->
+<div id="admin-view" class="view">
+  <div class="adm-bar">
+    <h1 class="dp">framyx_b Admin</h1>
+    <button class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)" onclick="exitAdmin()">← Exit Dashboard</button>
+  </div>
+  <div class="adm-body">
+    <div class="stat-grid" id="adm-stats"></div>
+    <!-- Users table -->
+    <div class="adm-sec">
+      <div class="adm-sec-h">Registered Users <span id="adm-user-count"></span></div>
+      <div class="tbl-wrap">
+        <table><thead><tr>
+          <th>Name</th><th>Email</th><th>Joined</th><th>Purchases</th><th>Total Spent</th>
+        </tr></thead>
+        <tbody id="adm-users-body"></tbody></table>
+      </div>
+    </div>
+    <!-- Photos table -->
+    <div class="adm-sec">
+      <div class="adm-sec-h">Photos Catalogue <span id="adm-photo-count"></span></div>
+      <div class="tbl-wrap">
+        <table><thead><tr>
+          <th>Title</th><th>Photographer</th><th>Category</th><th>Price</th><th>Licenses</th><th>Revenue</th>
+        </tr></thead>
+        <tbody id="adm-photos-body"></tbody></table>
+      </div>
+    </div>
+    <!-- Transactions table -->
+    <div class="adm-sec">
+      <div class="adm-sec-h">Transaction Log <span id="adm-txn-count"></span></div>
+      <div class="tbl-wrap">
+        <table><thead><tr>
+          <th>Txn ID</th><th>Buyer</th><th>Photo</th><th>Amount</th><th>Photographer (80%)</th><th>Platform (20%)</th><th>Date</th>
+        </tr></thead>
+        <tbody id="adm-txn-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="fbrand dp">framyx_<span>b</span></div>
+      <p class="fdesc">A curated photography marketplace where artists earn 80% of every sale. Quality over quantity — always.</p>
+    </div>
+    <div class="flinks">
+      <h4>Explore</h4>
+      <ul>
+        <li><a onclick="filterCat('Landscape')">Landscape</a></li>
+        <li><a onclick="filterCat('Portrait')">Portrait</a></li>
+        <li><a onclick="filterCat('Street')">Street</a></li>
+        <li><a onclick="filterCat('Nature')">Nature</a></li>
+        <li><a onclick="filterCat('Architecture')">Architecture</a></li>
+        <li><a onclick="filterCat('Abstract')">Abstract</a></li>
+      </ul>
+    </div>
+    <div class="flinks">
+      <h4>Platform</h4>
+      <ul>
+        <li><a>For Photographers</a></li>
+        <li><a>Licensing Info</a></li>
+        <li><a>Pricing</a></li>
+        <li><a>Help Center</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 framyx_b. All rights reserved. Powered by Razorpay.</span>
+    <button class="adm-trigger" onclick="openAdminLogin()">Admin</button>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     MODALS
+═══════════════════════════════════════ -->
+
+<!-- Auth Modal -->
+<div id="auth-modal" class="mover">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('auth-modal')">✕</button>
+    <p class="mttl dp" id="auth-ttl">Sign In</p>
+    <p class="msub" id="auth-sub">Sign in to purchase and download photos.</p>
+    <div id="auth-form-area">
+      <div class="fgrp" id="auth-name-grp" style="display:none">
+        <label class="flbl">Full Name</label>
+        <input class="finp" id="auth-name" type="text" placeholder="Your name">
+        <span class="ferr" id="auth-name-err">Please enter your name.</span>
+      </div>
+      <div class="fgrp">
+        <label class="flbl">Email Address</label>
+        <input class="finp" id="auth-email" type="email" placeholder="you@email.com">
+        <span class="ferr" id="auth-email-err">Enter a valid email.</span>
+      </div>
+      <div class="fgrp" id="auth-pass-grp">
+        <label class="flbl">Password</label>
+        <input class="finp" id="auth-pass" type="password" placeholder="Password">
+        <span class="ferr" id="auth-pass-err">Password must be 6+ characters.</span>
+      </div>
+      <button class="btn btn-p btn-full" id="auth-submit-btn" onclick="handleAuth()">Sign In</button>
+      <div class="fdiv" id="auth-switch-div">or</div>
+      <p style="font-size:.8375rem;text-align:center;color:var(--txt2)">
+        <span id="auth-toggle-txt">New to framyx_b?</span>
+        <a onclick="toggleAuthMode()" style="color:var(--accent);cursor:pointer;font-weight:500" id="auth-toggle-lnk"> Create account</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Detail + Purchase Modal -->
+<div id="purchase-modal" class="mover">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('purchase-modal')">✕</button>
+    <div class="pdmain">
+      <img class="pdimg" id="pd-img" src="" alt="">
+      <div class="pdinfo">
+        <span class="pdtag" id="pd-cat"></span>
+        <h3 id="pd-title" class="dp"></h3>
+        <p id="pd-desc"></p>
+        <p style="font-size:.8rem;color:var(--txt2)">Photographer: <strong id="pd-ph" style="color:var(--txt)"></strong></p>
+        <p style="font-size:.8rem;color:var(--txt2);margin-top:.3rem">Licenses sold: <strong id="pd-sold" style="color:var(--accent)"></strong></p>
+      </div>
+    </div>
+    <div style="margin-bottom:.75rem">
+      <div class="pline"><span>License fee</span><span class="v" id="pd-price"></span></div>
+      <div class="pline"><span>GST (18%)</span><span class="v" id="pd-gst"></span></div>
+      <div class="pline tot"><span>Total</span><span class="v" id="pd-total"></span></div>
+    </div>
+    <div class="rpay-note">Photographer receives <strong>80%</strong> of the license fee. Platform retains <strong>20%</strong> for hosting, curation & support.</div>
+    <div class="split-note" id="pd-split"></div>
+    <button class="btn btn-p btn-full" id="pd-pay-btn" onclick="startPayment()">Pay with Razorpay</button>
+    <p style="font-size:.72rem;color:var(--txt2);text-align:center;margin-top:.5rem">Secured by Razorpay · SSL Encrypted</p>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="admin-login-modal" class="mover">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('admin-login-modal')">✕</button>
+    <p class="mttl dp">Admin Access</p>
+    <p class="msub">This area is restricted to the platform host only.</p>
+    <div class="fgrp">
+      <label class="flbl">Admin Password</label>
+      <input class="finp" id="admin-pass-inp" type="password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkAdminPass()">
+      <span class="ferr" id="admin-pass-err" style="display:block;visibility:hidden">Incorrect password.</span>
+    </div>
+    <button class="btn btn-p btn-full" onclick="checkAdminPass()">Access Dashboard</button>
+  </div>
+</div>
+
+<!-- Upload Photo Modal -->
+<div id="upload-modal" class="mover">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('upload-modal')">✕</button>
+    <p class="mttl dp">Upload Your Photo</p>
+    <p class="msub">Add your photo to an existing album or create your own photographer album.</p>
+
+    <div class="fgrp">
+      <label class="flbl">Photo Title</label>
+      <input class="finp" id="up-title" type="text" placeholder="e.g. Golden Hour Peaks">
+      <span class="ferr" id="up-title-err">Please enter a title.</span>
+    </div>
+
+    <div class="fgrp">
+      <label class="flbl">Description</label>
+      <textarea class="finp" id="up-desc" rows="2" placeholder="Tell the story behind this photo…" style="resize:vertical"></textarea>
+    </div>
+
+    <div class="fgrp">
+      <label class="flbl">Album / Category</label>
+      <select class="finp" id="up-cat-select" onchange="handleAlbumSelect(this.value)">
+        <option value="">— Choose an album —</option>
+        <option value="Landscape">Landscape</option>
+        <option value="Portrait">Portrait</option>
+        <option value="Street">Street</option>
+        <option value="Nature">Nature</option>
+        <option value="Architecture">Architecture</option>
+        <option value="Abstract">Abstract</option>
+        <option value="__new__">+ Create my own photographer album…</option>
+      </select>
+      <span class="ferr" id="up-cat-err">Please select or create an album.</span>
+    </div>
+
+    <div class="fgrp" id="up-custom-cat-grp" style="display:none">
+      <label class="flbl">New Album Name</label>
+      <input class="finp" id="up-custom-cat" type="text" placeholder="e.g. Monsoon Moods">
+      <span class="ferr" id="up-custom-cat-err">Please enter an album name.</span>
+    </div>
+
+    <div class="fgrp">
+      <label class="flbl">Price (₹)</label>
+      <input class="finp" id="up-price" type="number" min="99" max="99999" placeholder="e.g. 799">
+      <span class="ferr" id="up-price-err">Enter a price between ₹99 and ₹99,999.</span>
+    </div>
+
+    <div class="fgrp">
+      <label class="flbl">Photo File</label>
+      <input class="finp" id="up-file" type="file" accept="image/*" onchange="previewUpload(this)" style="padding:7px 11px">
+      <span class="ferr" id="up-file-err">Please select an image file.</span>
+    </div>
+
+    <div id="up-preview-wrap" style="display:none;margin-bottom:.975rem">
+      <img id="up-preview-img" src="" alt="Preview" style="width:100%;max-height:220px;object-fit:cover;border-radius:6px;border:1px solid var(--brd)">
+    </div>
+
+    <button class="btn btn-p btn-full" onclick="submitUpload()">List Photo for Sale</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toasts"></div>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ────────────────────────────────────────
+   DATA — Seed photographers and photos
+──────────────────────────────────────── */
+const PHOTOGRAPHERS = [
+  {id:'alex',name:'Alex Rivera',specialty:'Landscape',avatar:'https://picsum.photos/seed/alex_av/200/200',bio:"Based near Patagonia, Alex has spent 15 years chasing light across the world's most remote landscapes. His work has appeared in major international publications focusing on the natural world.",joined:'2023-06'},
+  {id:'maya',name:'Maya Chen',specialty:'Portrait',avatar:'https://picsum.photos/seed/maya_av/200/200',bio:"Maya's intimate portraiture explores identity, vulnerability, and strength. Working between New York and Tokyo, she finds humanity in quiet moments that exist between moments.",joined:'2023-09'},
+  {id:'raj',name:'Raj Patel',specialty:'Street',avatar:'https://picsum.photos/seed/raj_av/200/200',bio:"Mumbai-born Raj captures the relentless energy of city life. His documentary street photography has won multiple international awards and been exhibited across South and Southeast Asia.",joined:'2024-01'},
+  {id:'sofia',name:'Sofia Martins',specialty:'Nature',avatar:'https://picsum.photos/seed/sofia_av/200/200',bio:"Environmental photographer and conservationist, Sofia's work from the Amazon to the Arctic advocates for the wild places we are still in time to protect. Every frame is a quiet argument.",joined:'2023-11'},
+];
+
+const SEED_PHOTOS = [];
+
+const ADMIN_PASSWORD = 'Grizzy@2008';
+const RAZORPAY_KEY = 'rzp_test_YOUR_KEY_HERE'; // Replace with your Razorpay Test/Live Key
+
+/* ────────────────────────────────────────
+   LOCAL STORAGE DB
+──────────────────────────────────────── */
+function dbGet(key) {
+  try { return JSON.parse(localStorage.getItem('pv_' + key)) || null; }
+  catch { return null; }
+}
+function dbSet(key, val) {
+  localStorage.setItem('pv_' + key, JSON.stringify(val));
+}
+
+function initDB() {
+  // Always reset photos to empty (no pre-seeded data)
+  dbSet('photos', []);
+  if (!dbGet('users')) dbSet('users', []);
+  if (!dbGet('txns')) dbSet('txns', []);
+}
+
+function getPhotos() { return dbGet('photos') || []; }
+function getUsers() { return dbGet('users') || []; }
+function getTxns() { return dbGet('txns') || []; }
+function savePhotos(p) { dbSet('photos', p); }
+function saveUsers(u) { dbSet('users', u); }
+function saveTxns(t) { dbSet('txns', t); }
+
+/* ────────────────────────────────────────
+   THEME
+──────────────────────────────────────── */
+let currentTheme = localStorage.getItem('pv_theme') || 'light';
+let systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(theme) {
+  let resolved = theme;
+  if (theme === 'system') resolved = systemQuery.matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', resolved);
+  ['light','dark','sys'].forEach(t => document.getElementById('t-'+t)?.classList.remove('on'));
+  const map = {light:'t-light', dark:'t-dark', system:'t-sys'};
+  document.getElementById(map[theme])?.classList.add('on');
+}
+
+function setTheme(t) {
+  currentTheme = t;
+  localStorage.setItem('pv_theme', t);
+  applyTheme(t);
+}
+
+systemQuery.addEventListener('change', () => { if (currentTheme === 'system') applyTheme('system'); });
+
+/* ────────────────────────────────────────
+   AUTH
+──────────────────────────────────────── */
+let currentUser = dbGet('current_user');
+let authMode = 'signin'; // 'signin' | 'signup'
+let pendingPhotoId = null;
+
+function renderAuthZone() {
+  const z = document.getElementById('auth-zone');
+  if (!currentUser) {
+    z.innerHTML = `<button class="btn btn-p btn-sm" onclick="openAuth(null)">Sign In</button>`;
+  } else {
+    z.innerHTML = `
+      <div class="acc-menu" id="acc-menu">
+        <button class="btn btn-o btn-sm" onclick="toggleAccMenu()">
+          ${currentUser.name.split(' ')[0]} ▾
+        </button>
+        <div class="acc-drop" id="acc-drop">
+          <div class="acc-drop-item" style="font-size:.72rem;color:var(--txt2);pointer-events:none;padding:.5rem 1rem">${currentUser.email}</div>
+          <div class="acc-sep"></div>
+          <div class="acc-drop-item" onclick="goAccount()">My Purchases</div>
+          <div class="acc-drop-item" onclick="openUploadModal()">📷 Upload Photo</div>
+          <div class="acc-sep"></div>
+          <div class="acc-drop-item danger" onclick="signOut()">Sign Out</div>
+        </div>
+      </div>`;
+  }
+}
+
+function toggleAccMenu() {
+  document.getElementById('acc-drop')?.classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#acc-menu')) document.getElementById('acc-drop')?.classList.remove('open');
+});
+
+function openAuth(photoId) {
+  pendingPhotoId = photoId;
+  authMode = 'signin';
+  resetAuthForm();
+  openModal('auth-modal');
+}
+
+function toggleAuthMode() {
+  authMode = authMode === 'signin' ? 'signup' : 'signin';
+  resetAuthForm();
+}
+
+function resetAuthForm() {
+  const isSignup = authMode === 'signup';
+  document.getElementById('auth-ttl').textContent = isSignup ? 'Create Account' : 'Sign In';
+  document.getElementById('auth-sub').textContent = isSignup
+    ? 'Join framyx_b to license beautiful photography.'
+    : 'Sign in to purchase and download photos.';
+  document.getElementById('auth-name-grp').style.display = isSignup ? '' : 'none';
+  document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Sign In';
+  document.getElementById('auth-toggle-txt').textContent = isSignup ? 'Already have an account?' : 'New to framyx_b?';
+  document.getElementById('auth-toggle-lnk').textContent = isSignup ? ' Sign in' : ' Create account';
+  ['auth-name-err','auth-email-err','auth-pass-err'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.getElementById('auth-email').value = '';
+  document.getElementById('auth-pass').value = '';
+  document.getElementById('auth-name').value = '';
+}
+
+function handleAuth() {
+  const email = document.getElementById('auth-email').value.trim().toLowerCase();
+  const pass = document.getElementById('auth-pass').value;
+  const name = document.getElementById('auth-name').value.trim();
+
+  let valid = true;
+  const hide = id => document.getElementById(id).style.display = 'none';
+  const show = id => document.getElementById(id).style.display = 'block';
+
+  hide('auth-email-err'); hide('auth-pass-err'); hide('auth-name-err');
+
+  if (authMode === 'signup') {
+    if (!name) { show('auth-name-err'); valid = false; }
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('auth-email-err'); valid = false; }
+  if (pass.length < 6) { show('auth-pass-err'); valid = false; }
+  if (!valid) return;
+
+  let users = getUsers();
+
+  if (authMode === 'signin') {
+    const user = users.find(u => u.email === email);
+    if (!user) {
+      document.getElementById('auth-email-err').textContent = 'No account with this email. Create one?';
+      show('auth-email-err'); return;
+    }
+    if (user.password !== btoa(pass)) {
+      document.getElementById('auth-pass-err').textContent = 'Incorrect password.';
+      show('auth-pass-err'); return;
+    }
+    currentUser = {id: user.id, email: user.email, name: user.name};
+  } else {
+    if (users.find(u => u.email === email)) {
+      document.getElementById('auth-email-err').textContent = 'Account already exists. Sign in instead.';
+      show('auth-email-err'); return;
+    }
+    const newUser = {id: 'u' + Date.now(), email, name, password: btoa(pass), joinDate: new Date().toISOString().slice(0,10), purchases: []};
+    users.push(newUser);
+    saveUsers(users);
+    currentUser = {id: newUser.id, email, name};
+  }
+
+  dbSet('current_user', currentUser);
+  renderAuthZone();
+  closeModal('auth-modal');
+  toast(`Welcome${authMode === 'signup' ? ' to framyx_b,' : ' back,'} ${currentUser.name.split(' ')[0]}!`);
+
+  if (pendingPhotoId) {
+    setTimeout(() => openPurchase(pendingPhotoId), 400);
+    pendingPhotoId = null;
+  }
+}
+
+function signOut() {
+  currentUser = null;
+  localStorage.removeItem('pv_current_user');
+  renderAuthZone();
+  toast('Signed out successfully.');
+}
+
+/* ────────────────────────────────────────
+   NAVIGATION / VIEWS
+──────────────────────────────────────── */
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const footer = document.getElementById('main-footer');
+  footer.style.display = id === 'admin-view' ? 'none' : '';
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  showView('home-view');
+  renderPhotoGrid();
+}
+
+function goAccount() {
+  if (!currentUser) { openAuth(null); return; }
+  document.getElementById('acc-drop')?.classList.remove('open');
+  showView('acc-view');
+  renderAccountPage();
+}
+
+function scrollToGallery() {
+  document.getElementById('gallery-sec')?.scrollIntoView({behavior:'smooth'});
+}
+
+function scrollToPhotographers() {
+  if (document.getElementById('home-view').classList.contains('on')) {
+    document.getElementById('photographers-sec')?.scrollIntoView({behavior:'smooth'});
+  } else {
+    goHome();
+    setTimeout(() => document.getElementById('photographers-sec')?.scrollIntoView({behavior:'smooth'}), 300);
+  }
+}
+
+/* ────────────────────────────────────────
+   PHOTO GRID
+──────────────────────────────────────── */
+let activeCategory = 'All';
+
+function renderCategoryPills() {
+  const cats = ['All', 'Landscape', 'Portrait', 'Street', 'Nature', 'Architecture', 'Abstract'];
+  const c = document.getElementById('cat-pills');
+  c.innerHTML = cats.map(cat =>
+    `<button class="pill ${cat === activeCategory ? 'on' : ''}" onclick="filterCat('${cat}')">${cat}</button>`
+  ).join('');
+}
+
+function filterCat(cat) {
+  activeCategory = cat;
+  if (!document.getElementById('home-view').classList.contains('on')) showView('home-view');
+  renderCategoryPills();
+  renderPhotoGrid();
+  setTimeout(() => document.getElementById('gallery-sec')?.scrollIntoView({behavior:'smooth'}), 100);
+}
+
+function renderPhotoGrid() {
+  const photos = getPhotos();
+  const filtered = activeCategory === 'All' ? photos : photos.filter(p => p.category === activeCategory);
+  const grid = document.getElementById('photo-grid');
+  const cnt = document.getElementById('gal-count');
+  cnt.textContent = `${filtered.length} photo${filtered.length !== 1 ? 's' : ''}`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📷</div><h3>No photos in this category yet</h3><p>Check back soon — photographers upload regularly.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(photoCardHTML).join('');
+  updateHeroStats();
+}
+
+function photoCardHTML(p) {
+  // Look up in registered users first, then fall back to seed PHOTOGRAPHERS (kept for gallery photos only)
+  const users = getUsers();
+  const regUser = users.find(x => x.id === p.photographerId);
+  const seedPh = PHOTOGRAPHERS.find(x => x.id === p.photographerId);
+  const phName = regUser?.name || seedPh?.name || 'Unknown';
+  return `<div class="pcard" onclick="openPurchase('${p.id}')">
+    <img class="pthumb" src="${p.url}" alt="${p.title}" loading="lazy">
+    <div class="pbody">
+      <div class="ptitle">${p.title}</div>
+      <div class="pmeta">
+        <span>${phName}</span>
+        <span class="pmeta-dot"></span>
+        <span>${p.category}</span>
+      </div>
+      <div class="pfoot">
+        <span class="pprice">₹${p.price.toLocaleString('en-IN')}</span>
+        <span class="sold-cnt">${p.sales} sold</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPhotographerGrid() {
+  const photos = getPhotos();
+  const users = getUsers();
+  const grid = document.getElementById('ph-grid');
+
+  // Only show registered users who have at least one uploaded photo
+  const registeredPhotographers = users.filter(u => u.isPhotographer);
+
+  if (!registeredPhotographers.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📷</div><h3>No photographers yet</h3><p>Be the first — sign in and upload your work.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = registeredPhotographers.map(u => {
+    const phPhotos = photos.filter(p => p.photographerId === u.id);
+    const totalSales = phPhotos.reduce((a, p) => a + p.sales, 0);
+    const specialty = u.specialty || (phPhotos[0]?.category) || 'Photography';
+    return `<div class="phcard" onclick="openRegisteredPhotographer('${u.id}')">
+      <div class="phav" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#fff;background:var(--accent)">${u.name[0].toUpperCase()}</div>
+      <div class="phname">${u.name}</div>
+      <div class="phspec">${specialty}</div>
+      <div class="phstats">
+        <div><strong>${phPhotos.length}</strong><br>photos</div>
+        <div><strong>${totalSales}</strong><br>sold</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateHeroStats() {
+  const photos = getPhotos();
+  const users = getUsers();
+  const totalSales = photos.reduce((a, p) => a + p.sales, 0);
+  const phCount = users.filter(u => u.isPhotographer).length;
+  document.getElementById('hs-photos').textContent = photos.length;
+  document.getElementById('hs-sold').textContent = totalSales;
+  document.getElementById('hs-ph').textContent = phCount;
+}
+
+/* ────────────────────────────────────────
+   PHOTOGRAPHER PAGE
+──────────────────────────────────────── */
+function openPhotographer(id) {
+  const ph = PHOTOGRAPHERS.find(p => p.id === id);
+  if (!ph) return;
+  const photos = getPhotos().filter(p => p.photographerId === id);
+  const totalSales = photos.reduce((a, p) => a + p.sales, 0);
+  const revenue = photos.reduce((a, p) => a + p.sales * p.price, 0);
+
+  document.getElementById('ph-hero-content').innerHTML = `
+    <img class="ph-hero-av" src="${ph.avatar}" alt="${ph.name}">
+    <div>
+      <div class="ph-hero-name dp">${ph.name}</div>
+      <div class="ph-hero-spec">${ph.specialty} Photography</div>
+      <p class="ph-hero-bio">${ph.bio}</p>
+      <div class="ph-hero-stats">
+        <div><div class="phsv">${photos.length}</div><div class="phsl">Photos</div></div>
+        <div><div class="phsv">${totalSales}</div><div class="phsl">Licenses Sold</div></div>
+        <div><div class="phsv">₹${revenue.toLocaleString('en-IN')}</div><div class="phsl">Total Revenue</div></div>
+        <div><div class="phsv">${ph.joined}</div><div class="phsl">Member Since</div></div>
+      </div>
+    </div>`;
+
+  document.getElementById('ph-photos-title').innerHTML = `${ph.name}'s <span>Photos</span>`;
+  document.getElementById('ph-photos-count').textContent = `${photos.length} photos`;
+
+  const grid = document.getElementById('ph-photo-grid');
+  grid.innerHTML = photos.map(photoCardHTML).join('');
+
+  showView('ph-view');
+}
+
+function openRegisteredPhotographer(userId) {
+  const users = getUsers();
+  const u = users.find(x => x.id === userId);
+  if (!u) return;
+  const photos = getPhotos().filter(p => p.photographerId === userId);
+  const totalSales = photos.reduce((a, p) => a + p.sales, 0);
+  const revenue = photos.reduce((a, p) => a + p.sales * p.price, 0);
+  const specialty = u.specialty || (photos[0]?.category) || 'Photography';
+
+  document.getElementById('ph-hero-content').innerHTML = `
+    <div class="phav" style="width:110px;height:110px;border-radius:50%;border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:700;color:#fff;background:var(--accent);flex-shrink:0">${u.name[0].toUpperCase()}</div>
+    <div>
+      <div class="ph-hero-name dp">${u.name}</div>
+      <div class="ph-hero-spec">${specialty} Photography</div>
+      <p class="ph-hero-bio" style="color:var(--txt2);font-size:.9rem;max-width:560px;line-height:1.65;margin-bottom:.9rem">Member since ${u.joinDate || '—'}</p>
+      <div class="ph-hero-stats">
+        <div><div class="phsv">${photos.length}</div><div class="phsl">Photos</div></div>
+        <div><div class="phsv">${totalSales}</div><div class="phsl">Licenses Sold</div></div>
+        <div><div class="phsv">₹${revenue.toLocaleString('en-IN')}</div><div class="phsl">Total Revenue</div></div>
+        <div><div class="phsv">${u.joinDate || '—'}</div><div class="phsl">Member Since</div></div>
+      </div>
+    </div>`;
+
+  document.getElementById('ph-photos-title').innerHTML = `${u.name}'s <span>Photos</span>`;
+  document.getElementById('ph-photos-count').textContent = `${photos.length} photos`;
+  document.getElementById('ph-photo-grid').innerHTML = photos.length
+    ? photos.map(photoCardHTML).join('')
+    : `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📷</div><h3>No photos yet</h3></div>`;
+
+  showView('ph-view');
+}
+
+/* ────────────────────────────────────────
+   PURCHASE FLOW
+──────────────────────────────────────── */
+let currentPhotoId = null;
+
+function openPurchase(photoId) {
+  if (!currentUser) { openAuth(photoId); return; }
+
+  const photos = getPhotos();
+  const p = photos.find(x => x.id === photoId);
+  if (!p) return;
+
+  const regUser = getUsers().find(x => x.id === p.photographerId);
+  const ph = regUser || PHOTOGRAPHERS.find(x => x.id === p.photographerId);
+  currentPhotoId = photoId;
+
+  const gst = Math.round(p.price * 0.18);
+  const total = p.price + gst;
+  const phShare = Math.round(p.price * 0.8);
+  const platShare = p.price - phShare;
+
+  document.getElementById('pd-img').src = p.url;
+  document.getElementById('pd-img').alt = p.title;
+  document.getElementById('pd-cat').textContent = p.category;
+  document.getElementById('pd-title').textContent = p.title;
+  document.getElementById('pd-desc').textContent = p.desc;
+  document.getElementById('pd-ph').textContent = ph?.name || '';
+  document.getElementById('pd-sold').textContent = p.sales;
+  document.getElementById('pd-price').textContent = `₹${p.price.toLocaleString('en-IN')}`;
+  document.getElementById('pd-gst').textContent = `₹${gst.toLocaleString('en-IN')}`;
+  document.getElementById('pd-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('pd-split').textContent = `${ph?.name || 'Photographer'} receives ₹${phShare.toLocaleString('en-IN')} · Platform: ₹${platShare.toLocaleString('en-IN')}`;
+
+  const alreadyBought = (currentUser && getUsers().find(u => u.id === currentUser.id)?.purchases?.includes(photoId));
+  const payBtn = document.getElementById('pd-pay-btn');
+  if (alreadyBought) {
+    payBtn.textContent = '✓ Already Licensed — Download Again';
+    payBtn.onclick = () => { toast('Opening your licensed photo…'); };
+  } else {
+    payBtn.textContent = 'Pay with Razorpay';
+    payBtn.onclick = startPayment;
+  }
+
+  openModal('purchase-modal');
+}
+
+function startPayment() {
+  if (!currentUser || !currentPhotoId) return;
+  const photos = getPhotos();
+  const p = photos.find(x => x.id === currentPhotoId);
+  if (!p) return;
+
+  const total = p.price + Math.round(p.price * 0.18);
+
+  if (RAZORPAY_KEY === 'rzp_test_YOUR_KEY_HERE') {
+    // Demo mode: simulate payment
+    toast('⚠ Razorpay key not set — simulating payment for demo…');
+    setTimeout(() => completePurchase('demo_' + Date.now()), 1500);
+    return;
+  }
+
+  const options = {
+    key: RAZORPAY_KEY,
+    amount: total * 100,
+    currency: 'INR',
+    name: 'framyx_b',
+    description: `License: ${p.title}`,
+    handler: response => completePurchase(response.razorpay_payment_id),
+    prefill: { name: currentUser.name, email: currentUser.email },
+    theme: { color: '#DC143C' },
+    modal: { ondismiss: () => toast('Payment cancelled.') },
+  };
+
+  try {
+    const rzp = new Razorpay(options);
+    rzp.open();
+  } catch(e) {
+    toast('Razorpay could not load. Check your key or internet connection.');
+  }
+}
+
+function completePurchase(paymentId) {
+  closeModal('purchase-modal');
+
+  const photos = getPhotos();
+  const pIdx = photos.findIndex(x => x.id === currentPhotoId);
+  if (pIdx === -1) return;
+  photos[pIdx].sales += 1;
+  savePhotos(photos);
+
+  const users = getUsers();
+  const uIdx = users.findIndex(u => u.id === currentUser.id);
+  if (uIdx !== -1) {
+    if (!users[uIdx].purchases) users[uIdx].purchases = [];
+    users[uIdx].purchases.push(currentPhotoId);
+    saveUsers(users);
+  }
+
+  const p = photos[pIdx];
+  const txn = {
+    id: paymentId,
+    userId: currentUser.id,
+    userEmail: currentUser.email,
+    photoId: currentPhotoId,
+    photoTitle: p.title,
+    amount: p.price,
+    gst: Math.round(p.price * 0.18),
+    total: p.price + Math.round(p.price * 0.18),
+    photographerShare: Math.round(p.price * 0.8),
+    platformShare: p.price - Math.round(p.price * 0.8),
+    photographerId: p.photographerId,
+    date: new Date().toISOString(),
+  };
+  const txns = getTxns();
+  txns.push(txn);
+  saveTxns(txns);
+
+  renderPhotoGrid();
+  updateHeroStats();
+  toast(`✓ License secured! You own "${p.title}"`);
+  currentPhotoId = null;
+}
+
+/* ────────────────────────────────────────
+   ACCOUNT PAGE
+──────────────────────────────────────── */
+function renderAccountPage() {
+  const users = getUsers();
+  const user = users.find(u => u.id === currentUser.id);
+  const photos = getPhotos();
+  const txns = getTxns().filter(t => t.userId === currentUser.id);
+
+  document.getElementById('acc-user-info').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;font-weight:700">${currentUser.name[0].toUpperCase()}</div>
+      <div>
+        <div style="font-weight:600;font-size:1rem">${currentUser.name}</div>
+        <div style="font-size:.8375rem;color:var(--txt2)">${currentUser.email}</div>
+        <div style="font-size:.775rem;color:var(--txt2);margin-top:2px">Member since ${user?.joinDate || '—'} · ${txns.length} license${txns.length !== 1 ? 's' : ''} purchased</div>
+      </div>
+    </div>`;
+
+  const purchased = (user?.purchases || []).map(pid => photos.find(p => p.id === pid)).filter(Boolean);
+  const container = document.getElementById('acc-purchases');
+  if (!purchased.length) {
+    container.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🖼</div><h3>No purchases yet</h3><p>Browse the gallery and license your first photo.</p></div>`;
+    return;
+  }
+  container.innerHTML = purchased.map(p => {
+    const txn = txns.find(t => t.photoId === p.id);
+    return `<div class="mp-card">
+      <img class="mp-img" src="${p.url}" alt="${p.title}" loading="lazy">
+      <div class="mp-body">
+        <div class="mp-t">${p.title}</div>
+        <div class="mp-m"><span>₹${p.price.toLocaleString('en-IN')}</span> · ${txn ? new Date(txn.date).toLocaleDateString('en-IN') : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ────────────────────────────────────────
+   ADMIN PANEL
+──────────────────────────────────────── */
+function openAdminLogin() {
+  document.getElementById('admin-pass-inp').value = '';
+  document.getElementById('admin-pass-err').style.visibility = 'hidden';
+  openModal('admin-login-modal');
+}
+
+function checkAdminPass() {
+  const val = document.getElementById('admin-pass-inp').value;
+  if (val === ADMIN_PASSWORD) {
+    closeModal('admin-login-modal');
+    loadAdmin();
+  } else {
+    document.getElementById('admin-pass-err').style.visibility = 'visible';
+    document.getElementById('admin-pass-inp').value = '';
+  }
+}
+
+function loadAdmin() {
+  const photos = getPhotos();
+  const users = getUsers();
+  const txns = getTxns();
+
+  const totalRevenue = txns.reduce((a, t) => a + t.amount, 0);
+  const platformRevenue = txns.reduce((a, t) => a + t.platformShare, 0);
+  const totalSales = photos.reduce((a, p) => a + p.sales, 0);
+
+  document.getElementById('adm-stats').innerHTML = [
+    ['Total Photos', photos.length, ''],
+    ['Licenses Sold', totalSales, 'all time'],
+    ['Registered Users', users.length, ''],
+    ['Total Revenue', `₹${totalRevenue.toLocaleString('en-IN')}`, 'before GST'],
+    ['Platform Earnings', `₹${platformRevenue.toLocaleString('en-IN')}`, '20% share'],
+    ['Photographer Payouts', `₹${(totalRevenue - platformRevenue).toLocaleString('en-IN')}`, '80% share'],
+  ].map(([l, v, s]) => `<div class="scard"><div class="scard-l">${l}</div><div class="scard-v">${v}</div><div class="scard-s">${s}</div></div>`).join('');
+
+  document.getElementById('adm-user-count').textContent = `${users.length} total`;
+  document.getElementById('adm-users-body').innerHTML = users.length
+    ? users.map(u => `<tr>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>${u.joinDate || '—'}</td>
+        <td><span class="bdg bdg-g">${(u.purchases||[]).length}</span></td>
+        <td>₹${txns.filter(t => t.userId === u.id).reduce((a,t) => a + t.total, 0).toLocaleString('en-IN')}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="5" style="text-align:center;color:var(--txt2);padding:1.5rem">No users registered yet.</td></tr>`;
+
+  document.getElementById('adm-photo-count').textContent = `${photos.length} total`;
+  document.getElementById('adm-photos-body').innerHTML = photos.map(p => {
+    const ph = PHOTOGRAPHERS.find(x => x.id === p.photographerId);
+    const rev = p.sales * p.price;
+    return `<tr>
+      <td>${p.title}</td>
+      <td>${ph?.name || '—'}</td>
+      <td><span class="bdg bdg-b">${p.category}</span></td>
+      <td>₹${p.price.toLocaleString('en-IN')}</td>
+      <td>${p.sales > 0 ? `<span class="bdg bdg-g">${p.sales}</span>` : `<span class="bdg bdg-b">0</span>`}</td>
+      <td>₹${rev.toLocaleString('en-IN')}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('adm-txn-count').textContent = `${txns.length} total`;
+  document.getElementById('adm-txn-body').innerHTML = txns.length
+    ? [...txns].reverse().map(t => `<tr>
+        <td style="font-family:monospace;font-size:.75rem">${t.id.slice(-12)}</td>
+        <td>${t.userEmail}</td>
+        <td>${t.photoTitle}</td>
+        <td>₹${t.total?.toLocaleString('en-IN')}</td>
+        <td><span class="bdg bdg-g">₹${t.photographerShare?.toLocaleString('en-IN')}</span></td>
+        <td><span class="bdg bdg-r">₹${t.platformShare?.toLocaleString('en-IN')}</span></td>
+        <td>${new Date(t.date).toLocaleDateString('en-IN')}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="7" style="text-align:center;color:var(--txt2);padding:1.5rem">No transactions yet.</td></tr>`;
+
+  showView('admin-view');
+}
+
+function exitAdmin() {
+  goHome();
+}
+
+/* ────────────────────────────────────────
+   MODAL HELPERS
+──────────────────────────────────────── */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.mover').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.mover.open').forEach(m => closeModal(m.id));
+});
+
+/* ────────────────────────────────────────
+   TOAST
+──────────────────────────────────────── */
+function toast(msg, dur = 4000) {
+  const c = document.getElementById('toasts');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.classList.add('bye'); setTimeout(() => t.remove(), 300); }, dur);
+}
+
+/* ────────────────────────────────────────
+   PHOTO UPLOAD
+──────────────────────────────────────── */
+function openUploadModal() {
+  if (!currentUser) { openAuth(null); return; }
+  document.getElementById('acc-drop')?.classList.remove('open');
+  // Reset form
+  ['up-title','up-desc','up-price','up-custom-cat'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('up-cat-select').value = '';
+  document.getElementById('up-file').value = '';
+  document.getElementById('up-custom-cat-grp').style.display = 'none';
+  document.getElementById('up-preview-wrap').style.display = 'none';
+  ['up-title-err','up-cat-err','up-price-err','up-file-err','up-custom-cat-err'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  openModal('upload-modal');
+}
+
+function handleAlbumSelect(val) {
+  document.getElementById('up-custom-cat-grp').style.display = val === '__new__' ? '' : 'none';
+}
+
+function previewUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('up-preview-img').src = e.target.result;
+    document.getElementById('up-preview-wrap').style.display = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitUpload() {
+  if (!currentUser) return;
+  const title = document.getElementById('up-title').value.trim();
+  const desc = document.getElementById('up-desc').value.trim();
+  const catSel = document.getElementById('up-cat-select').value;
+  const customCat = document.getElementById('up-custom-cat').value.trim();
+  const priceVal = parseInt(document.getElementById('up-price').value, 10);
+  const fileInp = document.getElementById('up-file');
+  const file = fileInp.files[0];
+
+  let valid = true;
+  const show = id => { document.getElementById(id).style.display = 'block'; valid = false; };
+  const hide = id => document.getElementById(id).style.display = 'none';
+
+  ['up-title-err','up-cat-err','up-price-err','up-file-err','up-custom-cat-err'].forEach(hide);
+
+  if (!title) show('up-title-err');
+  if (!catSel) show('up-cat-err');
+  if (catSel === '__new__' && !customCat) show('up-custom-cat-err');
+  if (!priceVal || priceVal < 99 || priceVal > 99999) show('up-price-err');
+  if (!file) show('up-file-err');
+  if (!valid) return;
+
+  const category = catSel === '__new__' ? customCat : catSel;
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const photos = getPhotos();
+    const newPhoto = {
+      id: 'up_' + Date.now(),
+      title,
+      desc: desc || title,
+      photographerId: currentUser.id,
+      category,
+      price: priceVal,
+      url: e.target.result,
+      uploadDate: new Date().toISOString().slice(0,10),
+      sales: 0,
+    };
+    photos.push(newPhoto);
+    savePhotos(photos);
+
+    // Mark user as photographer and record specialty
+    const users = getUsers();
+    const uIdx = users.findIndex(u => u.id === currentUser.id);
+    if (uIdx !== -1) {
+      users[uIdx].isPhotographer = true;
+      if (!users[uIdx].specialty) users[uIdx].specialty = category;
+      saveUsers(users);
+    }
+
+    closeModal('upload-modal');
+    renderPhotoGrid();
+    renderPhotographerGrid();
+    updateHeroStats();
+
+    // Add new category pill if it's custom
+    const cats = ['All','Landscape','Portrait','Street','Nature','Architecture','Abstract'];
+    if (!cats.includes(category)) renderCategoryPillsWithExtra(category);
+
+    toast(`✓ "${title}" is now listed for sale!`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderCategoryPillsWithExtra(extra) {
+  const cats = ['All','Landscape','Portrait','Street','Nature','Architecture','Abstract'];
+  if (extra && !cats.includes(extra)) cats.push(extra);
+  const c = document.getElementById('cat-pills');
+  c.innerHTML = cats.map(cat =>
+    `<button class="pill ${cat === activeCategory ? 'on' : ''}" onclick="filterCat('${cat}')">${cat}</button>`
+  ).join('');
+}
+
+/* ────────────────────────────────────────
+   INIT
+──────────────────────────────────────── */
+function init() {
+  initDB();
+  applyTheme(currentTheme);
+  renderAuthZone();
+  renderCategoryPills();
+  renderPhotoGrid();
+  renderPhotographerGrid();
+}
+
+init();
+</script>
+</body>
+</html>
